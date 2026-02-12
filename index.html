@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Digital Wedding Wish</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: url('https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Overlay for background */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+        }
+
+        /* The Animated Button */
+        #openBtn {
+            padding: 15px 40px;
+            font-size: 20px;
+            background: #d4af37;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            transition: 0.3s;
+            font-family: 'Great Vibes', cursive;
+            letter-spacing: 2px;
+        }
+
+        #openBtn:hover {
+            transform: scale(1.1);
+            background: #b8952d;
+        }
+
+        /* Hidden Card Design */
+        #mainCard {
+            display: none;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 50px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.2);
+            color: white;
+            max-width: 450px;
+            animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.5); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 55px;
+            margin: 0;
+            color: #f9d976;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .names {
+            font-size: 30px;
+            margin: 20px 0;
+            font-weight: 600;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding: 15px 0;
+        }
+
+        .message {
+            font-size: 18px;
+            line-height: 1.6;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .rings {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #eee;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <button id="openBtn" onclick="revealMagic()">Aapke Liye Ek Paigam... ✨</button>
+
+        <div id="mainCard">
+            <div class="rings">💍💍</div>
+            <h1>Happy Wedding</h1>
+            <div class="names">Mithun & Sandhya</div>
+            <p class="message">
+                "Rab di meher bani rahe aap dono par,<br>
+                Har din naya ujaala laye aapke ghar.<br>
+                Salamat rahe ye pyaari si jodi,<br>
+                Mubarak ho aapko shadi ki ye ghadi!"
+            </p>
+            <footer>WITH LOTS OF LOVE FROM: [KARAN MOURYA]</footer>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function revealMagic() {
+            // Hide Button
+            document.getElementById('openBtn').style.display = 'none';
+            
+            // Show Card
+            const card = document.getElementById('mainCard');
+            card.style.display = 'block';
+
+            // Play Music
+            const music = document.getElementById('bgMusic');
+            music.play();
+
+            // Confetti Blast Effect
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+
+              if (timeLeft <= 0) {
+                return clearInterval(interval);
+              }
+
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+    </script>
+</body>
+</html>
+
+
